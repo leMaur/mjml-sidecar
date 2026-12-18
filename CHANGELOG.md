@@ -2,6 +2,14 @@
 
 All notable changes to `mjml-sidecar` will be documented in this file.
 
+## 1.1.104 - 2026-12-18
+
+### What's Changed
+
+* Restore the 1.1.102 Lambda dependency tree (`lambda/package.json`, `lambda/package-lock.json` and the committed `lambda/node_modules`).
+
+**Do not use 1.1.103 on AWS Lambda.** Its `css-what` 8 and `encoding-sniffer` 1 overrides are ESM-only packages loaded with `require()` by CommonJS dependencies (`cheerio-select`, `cheerio`). AWS Lambda's Node.js runtimes start with `--no-experimental-require-module`, so 1.1.103 fails at init with `ERR_REQUIRE_ESM`. To reproduce Lambda's behaviour locally, run the tests with `NODE_OPTIONS=--no-experimental-require-module`.
+
 ## 1.1.103 - 2026-12-18
 
 ### What's Changed
