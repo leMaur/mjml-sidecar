@@ -2,6 +2,15 @@
 
 All notable changes to `mjml-sidecar` will be documented in this file.
 
+## 1.1.103 - 2026-12-18
+
+### What's Changed
+
+* Pin patched versions of five transitive Lambda dependencies with npm `overrides`: `css-what` ^8.1.0, `encoding-sniffer` ^1.0.2, `glob` ^15.0.8, `minimatch` ^11.0.8 and `semver` ^7.8.6. mjml 5.4.1 is the latest release and its dependency ranges exclude the fixed versions, so `npm audit` reported 44 moderate advisories (`css-what`, `glob`, `minimatch`, `semver`) and `npm ci` warned that `whatwg-encoding` is deprecated. Both are gone.
+* Regenerate `lambda/package-lock.json` and the committed `lambda/node_modules`.
+
+Rendered output is unchanged: the snapshot tests pass on Node 22 without updates.
+
 ## 1.1.101 - 2026-10-26
 
 ### What's Changed
