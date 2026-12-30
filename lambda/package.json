@@ -1,7 +1,24 @@
 {
-    "type": "module",
-    "dependencies": {
+    "private": true,
+    "type": "commonjs",
+    "scripts": {
+        "build": "node build.mjs"
+    },
+    "devDependencies": {
         "cssnano": "^8.0.10",
+        "domhandler": "^5.0.3",
+        "domutils": "^4.1.2",
+        "esbuild": "^0.28.2",
         "mjml": "^5.4.1"
+    },
+    "overrides": {
+        "css-what": "^8.1.0",
+        "domutils": "$domutils",
+        "encoding-sniffer": "^1.0.2",
+        "glob": "^15.0.8",
+        "minimatch": "11.0.25",
+        "parse5": "^8.1.1",
+        "postcss-selector-parser": "^7.1.8",
+        "semver": "^7.8.6"
     }
 }

@@ -58,6 +58,16 @@ Mjml::new()->sidecar()->toHtml($mjml);
 composer test
 ```
 
+## Building the Lambda
+
+`lambda/sidecar.js` is generated. Change `lambda/src` or the versions in `lambda/package.json`, then rebuild it and commit the result:
+
+```bash
+cd lambda
+npm ci --ignore-scripts
+npm run build
+```
+
 ## Changelog
 
 Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.

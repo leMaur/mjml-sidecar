@@ -2,6 +2,16 @@
 
 All notable changes to `mjml-sidecar` will be documented in this file.
 
+## 1.2.0 - 2026-12-30
+
+### What's Changed
+
+* Ship the Lambda as one bundled file, `lambda/sidecar.js`, built with esbuild from `lambda/src`. The committed `lambda/node_modules` is gone, and the npm packages are development dependencies now: `npm ci --omit=dev` in `lambda` still works and installs nothing.
+* Bundle patched versions of the transitive dependencies that mjml 5.4.1 holds back: `css-what` 8.1, `domutils` 4.1, `encoding-sniffer` 1.0, `parse5` 8.1 and `postcss-selector-parser` 7.2. `npm audit` reported 54 vulnerabilities (43 high, 11 moderate) for the 1.1.104 tree and reports none now. Several of these packages are ES modules only, which the Lambda runtime cannot `require()` (see 1.1.104); inside the bundle that limit does not apply.
+* Add the third-party licenses of the bundled packages in `lambda/THIRD-PARTY-LICENSES.txt`.
+
+Rendered output is unchanged. One limit is new: a `minifyCss` preset given as an npm package name cannot be loaded from the bundle. The `lite` (default) and `default` presets work.
+
 ## 1.1.104 - 2026-12-18
 
 ### What's Changed

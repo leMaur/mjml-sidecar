@@ -58,6 +58,52 @@ it('can minify the rendered html', function () {
     expect($html)->toMatchSnapshot();
 });
 
+it('minifies style blocks and inline svg', function () {
+    $mjml = <<<'MJML'
+        <mjml>
+          <mj-head>
+            <mj-style>.a { color: red } .a { color: red; }</mj-style>
+          </mj-head>
+          <mj-body>
+            <mj-raw><svg width="10" height="10"><path d="M 0 0 L 10.0000 10"/></svg></mj-raw>
+          </mj-body>
+        </mjml>
+        MJML;
+
+    $html = Mjml::new()->sidecar()->minify()->toHtml($mjml);
+
+    expect($html)
+        ->toContain('.a{color:red}.a{color:red}</style>')
+        ->toContain('<path d="m0 0 10 10"')
+        ->not->toContain('10.0000');
+});
+
+it('applies inline styles and html attributes through css selectors', function () {
+    $mjml = <<<'MJML'
+        <mjml>
+          <mj-head>
+            <mj-style inline="inline">.note p > a[href] { color: #123456 }</mj-style>
+            <mj-html-attributes>
+              <mj-selector path=".note p > a">
+                <mj-html-attribute name="data-id">42</mj-html-attribute>
+              </mj-selector>
+            </mj-html-attributes>
+          </mj-head>
+          <mj-body>
+            <mj-section>
+              <mj-column>
+                <mj-text css-class="note"><p><a href="/x">Link</a></p></mj-text>
+              </mj-column>
+            </mj-section>
+          </mj-body>
+        </mjml>
+        MJML;
+
+    expect(Mjml::new()->sidecar()->toHtml($mjml))
+        ->toContain('data-id="42"')
+        ->toContain('style="color: #123456;"');
+});
+
 it('can return a direct result from mjml', function () {
     $result = Mjml::new()->sidecar()->minify()->convert(mjmlSnippet());
 
